@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang='de'><head><meta charset='utf-8'><title>Review</title>
+<style>
+body {{ font-family: Arial, sans-serif; margin: 24px; }}
+.controls {{ display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }}
+table {{ border-collapse: collapse; width: 100%; }}
+th, td {{ border: 1px solid #ddd; padding: 8px; vertical-align: top; }}
+th {{ background: #f5f5f5; cursor: pointer; }}
+.badge {{ padding: 2px 8px; border-radius: 12px; color: #fff; font-weight: bold; }}
+.green {{ background:#1a7f37; }}
+.yellow {{ background:#b58900; }}
+.red {{ background:#c62828; }}
+pre {{ white-space: pre-wrap; margin: 0; }}
+</style></head><body>
+<h2>Baugrund-Empfehlungen – Review</h2>
+<div class='controls'>
+  <label>Status:
+    <select id='statusFilter'>
+      <option value=''>alle</option>
+      <option value='green'>green</option>
+      <option value='yellow'>yellow</option>
+      <option value='red'>red</option>
+    </select>
+  </label>
+  <label>Suche:
+    <input id='searchInput' type='text' placeholder='Volltextsuche…'/>
+  </label>
+</div>
+<table id='tbl'>
+  <thead>
+    <tr>
+      <th data-key='status'>Status</th>
+      <th data-key='flags'>Flags</th>
+      <th data-key='input'>Eingabe</th>
+      <th data-key='prediction'>Vorhersage</th>
+      <th data-key='target'>Referenz</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<script>
+const data = [{"input":"Aufgabe: Erstelle eine Baugrund-Empfehlung.\nTabelle:\n1 | 0.20 | Auff\u00fcllung, heterogen\n2 | 1.90 | Schluff, weich, organisch\n3 | 3.10 | Sand, locker bis mitteldicht\n4 | 4.80 | Kies, dicht, sandig\nHinweis: Antworte knapp, fachlich korrekt, ohne Floskeln.","prediction":"<extra_id_0>.","raw_prediction":"<extra_id_0>.","target":"","status":"yellow","flags":"keine Ma\u00dfnahme genannt; Gr\u00fcndung nicht benannt"}];
+let sortKey = "status"; let sortAsc = true;
+const tbody = document.querySelector("#tbl tbody");
+const statusFilter = document.getElementById("statusFilter");
+const searchInput = document.getElementById("searchInput");
+function render() {{
+  const q = searchInput.value.toLowerCase();
+  const st = statusFilter.value;
+  let rows = data.filter(r => (!st || r.status === st) && (
+    (r.input||"").toLowerCase().includes(q) ||
+    (r.prediction||"").toLowerCase().includes(q) ||
+    (r.target||"").toLowerCase().includes(q) ||
+    (r.flags||"").toLowerCase().includes(q)
+  ));
+  rows.sort((a,b) => {{
+    const A = (a[sortKey]||"").toString().toLowerCase();
+    const B = (b[sortKey]||"").toString().toLowerCase();
+    if (A < B) return sortAsc ? -1 : 1;
+    if (A > B) return sortAsc ? 1 : -1;
+    return 0;
+  }});
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><span class='badge ${{r.status}}'>${{r.status}}</span></td>
+      <td>${{r.flags||"-"}}</td>
+      <td><pre>${{r.input||""}}</pre></td>
+      <td><pre>${{r.prediction||""}}</pre></td>
+      <td><pre>${{r.target||""}}</pre></td>
+    </tr>`).join("");
+}}
+document.querySelectorAll("th").forEach(th => {{
+  th.addEventListener("click", () => {{
+    const key = th.dataset.key;
+    if (sortKey === key) sortAsc = !sortAsc;
+    else {{ sortKey = key; sortAsc = true; }}
+    render();
+  }});
+}});
+statusFilter.addEventListener("change", render);
+searchInput.addEventListener("input", render);
+render();
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+decode:
+  num_beams: 4
+  temperature: 1.0
+  max_new_tokens: 256
+  no_repeat_ngram_size: 3
+  length_penalty: 1.0
+validator:
+  forbidden_phrases:
+    - "\\bAls KI-?Modell\\b"
+    - "\\bich (?:kann|werde|würde|bin nicht in der Lage)\\b"
+  measures: [auskoffern, austauschen, ersetzen, verbessern, mineralgemisch, tragschicht, kiestragschicht, verdichten, bodenverbesserung, bodenersatz]
+  foundation: [gründet, gründung, flachgründung, pfahlgründung, direkte gründ, gründungssohle]
+  obstruction: [kein bohrfortschritt, bohrhindernis, fels, blockschlagend]
+  risks: [setzungen, tragfähigkeit, weiche schluffe, organisch]
+  red_if: ["verbotene Phrase", "Bohrhindernis ignoriert"]
+  yellow_if: ["keine Maßnahme genannt", "Gründung nicht benannt"]

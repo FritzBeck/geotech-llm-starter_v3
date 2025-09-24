@@ -1,0 +1,8 @@
+input,prediction,raw_prediction,target,status,flags
+"Aufgabe: Erstelle eine Baugrund-Empfehlung.
+Tabelle:
+1 | 0.20 | Auffüllung, heterogen
+2 | 1.90 | Schluff, weich, organisch
+3 | 3.10 | Sand, locker bis mitteldicht
+4 | 4.80 | Kies, dicht, sandig
+Hinweis: Antworte knapp, fachlich korrekt, ohne Floskeln.",<extra_id_0>.,<extra_id_0>.,,yellow,keine Maßnahme genannt; Gründung nicht benannt
