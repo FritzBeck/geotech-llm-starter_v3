@@ -1,3 +1,4 @@
 chkpt/
 outputs/
-__pycache__/
+.venv/
+.vscode/
