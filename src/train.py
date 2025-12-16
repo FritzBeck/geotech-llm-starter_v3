@@ -49,10 +49,12 @@ def main():
         model = T5ForConditionalGeneration.from_pretrained(args.model_name)
 
     MAX_IN, MAX_OUT = args.max_in, args.max_out
+    task = "Aufgabe: Erstelle eine Baugrund-Empfehlung.\n"
     # Preprocessing function to tokenize inputs and targets
     def prep(b):
-        x = tok(b["input"], max_length=MAX_IN, truncation=True)  # Tokenize input
-        y = tok(b.get("target", ""), max_length=MAX_OUT, truncation=True)  # Tokenize target
+        inputs = [task + inp for inp in b["input"]]
+        x = tok(inputs, max_length=MAX_IN, truncation=True)  # Tokenize input
+        y = tok(b.get("target", [""] * len(inputs)), max_length=MAX_OUT, truncation=True)  # Tokenize target
         x["labels"] = y["input_ids"]  # Add labels for training
         return x
 

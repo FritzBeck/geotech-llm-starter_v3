@@ -2,3 +2,4 @@ chkpt/
 outputs/
 .venv/
 .vscode/
+__pycache__/

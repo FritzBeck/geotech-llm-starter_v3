@@ -135,16 +135,19 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)  # Load tokenizer
     model = AutoModelForSeq2SeqLM.from_pretrained(args.model)  # Load model
 
+    task = "Aufgabe: Erstelle eine Baugrund-Empfehlung.\n"
+
     rows = []  # List to collect results
     with open(args.input, "r", encoding="utf-8") as f:
         for line in f:
             ex = json.loads(line)  # Parse JSON line
-            raw = generate(model, tok, ex["input"], dcfg)  # Generate raw prediction
+            full_input = task + ex["input"]
+            raw = generate(model, tok, full_input, dcfg)  # Generate raw prediction
             cleaned = clean_text(raw, simple_forbidden)  # Clean prediction
-            val = validate({"input": ex["input"], "prediction": cleaned, "target": ex.get("target")}, cfg)  # Validate
+            val = validate({"input": full_input, "prediction": cleaned, "target": ex.get("target")}, cfg)  # Validate
             final = cleaned if val["status"] != "red" else args.fallback_text  # Use cleaned or fallback
             rows.append({
-                "input": ex["input"],
+                "input": full_input,
                 "prediction": final,
                 "raw_prediction": raw,
                 "target": ex.get("target",""),
